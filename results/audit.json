@@ -1,0 +1,57 @@
+{
+  "websites": {
+    "source_rows": 11055,
+    "source_columns": 31,
+    "predictors": 29,
+    "phishing_rows": 4898,
+    "legitimate_rows": 6157,
+    "missing_source_values": 0,
+    "missing_predictor_values": 0,
+    "exact_duplicate_rows": 5206,
+    "missing_predictors_by_feature": {},
+    "duplicate_predictor_rows": 5429,
+    "predictor_patterns_with_conflicting_labels": 63,
+    "split_groups": 5626,
+    "excluded_columns": [
+      "Statistical_report"
+    ],
+    "page_feature_count": 11,
+    "train_rows": 8846,
+    "test_rows": 2209,
+    "train_phishing": 3920,
+    "test_phishing": 978,
+    "shared_split_groups": 0
+  },
+  "phiusiil": {
+    "source_rows": 235795,
+    "source_columns": 56,
+    "predictors": 48,
+    "phishing_rows": 100945,
+    "legitimate_rows": 134850,
+    "missing_source_values": 0,
+    "missing_predictor_values": 0,
+    "exact_duplicate_rows": 0,
+    "missing_predictors_by_feature": {},
+    "duplicate_predictor_rows": 34517,
+    "predictor_patterns_with_conflicting_labels": 0,
+    "split_groups": 188948,
+    "excluded_columns": [
+      "FILENAME",
+      "URL",
+      "Domain",
+      "Title",
+      "TLDLegitimateProb",
+      "URLSimilarityIndex",
+      "URLCharProb"
+    ],
+    "page_feature_count": 28,
+    "missing_domain_rows": 0,
+    "duplicate_url_rows": 425,
+    "unique_domains": 220086,
+    "train_rows": 188637,
+    "test_rows": 47158,
+    "train_phishing": 80756,
+    "test_phishing": 20189,
+    "shared_split_groups": 0
+  }
+}

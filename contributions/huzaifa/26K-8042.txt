@@ -1,0 +1,30 @@
+Individual Project Contribution
+Huzaifa
+26K-8042
+
+Project
+Phishing Detection with Incomplete Website Features
+
+My contribution
+My part covers how we split the data, hide features and compare the
+three models. I am also responsible for checking the result charts
+and explaining what they show. That includes comparing standard
+training with masked training for the same model and test condition.
+
+What I learned
+Hiding individual values across a dataset is different from losing
+all webpage features for a few sites. The first leaves gaps in many
+places. The second can remove one whole source of information for
+a site. On PhiUSIIL, the decision tree's recall went from 75.46%
+to 98.02% at 30% random masking, but the results also showed that
+better recall can come with more false alarms.
+
+Challenge
+The two masking charts both show a 30% setting, and that is easy
+to misread. On one chart it means 30% of individual feature values.
+On the other it means 30% of test rows with their page features
+hidden. When reviewing the charts, I need to check the axis label
+and the test condition before comparing the numbers.
+
+GitHub repository
+https://github.com/Huzaifaaazhar/Detecting-Phishing-Websites

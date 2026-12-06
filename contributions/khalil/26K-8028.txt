@@ -1,0 +1,30 @@
+Individual Project Contribution
+Khalil
+26K-8028
+
+Project
+Phishing Detection with Incomplete Website Features
+
+My contribution
+My part covers the two datasets and the checks around them. I am
+responsible for putting the ARFF and CSV files in data/raw, checking
+that the files match the supplied copies, and reviewing how each
+dataset is loaded. My assigned work also includes running the tests
+for the split, masking and model inputs.
+
+What I learned
+A random train/test split can make a model look better if records
+from the same domain or rows with identical features appear on both
+sides. This project groups those records before splitting. I also
+understand why we map both datasets to the same rule, with phishing
+as the positive class, before comparing recall.
+
+Challenge
+The two datasets use different file formats and label conventions.
+The part I need to be careful with is making sure both loaders
+produce the same meaning for the positive label. I can check that
+by comparing the loaded row counts and phishing counts with the
+dataset audit, then running the loader and split tests.
+
+GitHub repository
+https://github.com/Huzaifaaazhar/Detecting-Phishing-Websites

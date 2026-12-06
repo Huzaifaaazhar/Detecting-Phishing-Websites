@@ -1,0 +1,52 @@
+[
+  {
+    "dataset": "websites",
+    "model": "logistic",
+    "cv_f1": 0.9301892190925328,
+    "parameters": {
+      "model__C": 1.0
+    }
+  },
+  {
+    "dataset": "websites",
+    "model": "tree",
+    "cv_f1": 0.9188060691628462,
+    "parameters": {
+      "model__max_depth": 14,
+      "model__min_samples_leaf": 10
+    }
+  },
+  {
+    "dataset": "websites",
+    "model": "forest",
+    "cv_f1": 0.9362514994060988,
+    "parameters": {
+      "model__max_depth": 14
+    }
+  },
+  {
+    "dataset": "phiusiil",
+    "model": "logistic",
+    "cv_f1": 0.9993744565672126,
+    "parameters": {
+      "model__C": 1.0
+    }
+  },
+  {
+    "dataset": "phiusiil",
+    "model": "tree",
+    "cv_f1": 0.9976399504174984,
+    "parameters": {
+      "model__max_depth": 14,
+      "model__min_samples_leaf": 10
+    }
+  },
+  {
+    "dataset": "phiusiil",
+    "model": "forest",
+    "cv_f1": 0.9992131676501561,
+    "parameters": {
+      "model__max_depth": 14
+    }
+  }
+]

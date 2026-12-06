@@ -1,0 +1,13 @@
+Guidelines to submit the project:
+For team lead:    
+Create github repository
+Put all details(methodology, process and results) in readme markdown for better presentation.
+Upload code and data set with all references on github repository.
+For team members including team lead 
+Create document about  your contribution in the project. Document name should be your roll number.
+Briefly explain your understanding and learning. 
+Write down the challenges you face during the execution.
+Document should have reference link of github repo.
+This document is not project report and should be submit by each team member.
+Note:
+      There is no need to prepare project report by each team member, i will consider github repo readme md as a project report.

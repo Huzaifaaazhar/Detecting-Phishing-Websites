@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 import pandas as pd
 
-from .data import load_benchmark
-from .split import split_benchmark
+from data import load_benchmark
+from split import split_benchmark
 
 
 BENCHMARKS = ("websites", "phiusiil")

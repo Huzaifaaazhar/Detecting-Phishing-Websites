@@ -1,8 +1,61 @@
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Secrets and local environment files
 .env
 .env.*
+!.env.example
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Test, coverage and tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Editors, tools and operating system
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+.claude/
+*.swp
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# ---------------------------------------------------------------
+# Project-specific
+# ---------------------------------------------------------------
+# Output of the quick run: python run.py --quick --output smoke_results
 smoke_results/
-instructions.md
+
+# Extra copies of the original UCI downloads kept locally.
+# The files the code reads are in data/raw/.
+/dataset/
+
+# Local copy of the course handout
+/project_requirements/instructions.md

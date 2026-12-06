@@ -5,11 +5,11 @@ import numpy as np
 import pandas as pd
 from sklearn.base import clone
 
-from phishing_study.data import load_benchmark, make_groups
-from phishing_study.masking import mask_features, mask_training
-from phishing_study.metrics import classification_metrics
-from phishing_study.models import build_pipeline, model_specs
-from phishing_study.split import split_benchmark
+from data import load_benchmark, make_groups
+from masking import mask_features, mask_training
+from metrics import classification_metrics
+from models import build_pipeline, model_specs
+from split import split_benchmark
 
 
 class DatasetTests(unittest.TestCase):

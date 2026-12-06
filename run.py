@@ -8,11 +8,11 @@ from sklearn.base import clone
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from threadpoolctl import threadpool_limits
 
-from .data import load_benchmark
-from .masking import mask_features, mask_training
-from .metrics import classification_metrics
-from .models import build_pipeline, model_specs
-from .split import split_benchmark
+from data import load_benchmark
+from masking import mask_features, mask_training
+from metrics import classification_metrics
+from models import build_pipeline, model_specs
+from split import split_benchmark
 
 
 BENCHMARKS = ("websites", "phiusiil")

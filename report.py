@@ -1,3 +1,5 @@
+"""Phishing Website Detection Using Incomplete Signals: exploratory table and charts."""
+
 import argparse
 from pathlib import Path
 
@@ -73,7 +75,7 @@ def plot_dataset(summary, dataset, output):
     handles, labels = axes[0, 0].get_legend_handles_labels()
     figure.legend(handles, labels, loc="lower center", ncol=2, frameon=False)
     title = "Phishing Websites" if dataset == "websites" else "PhiUSIIL"
-    figure.suptitle(f"{title} | Performance under missing website features", fontsize=16,
+    figure.suptitle(f"Phishing Website Detection Using Incomplete Signals | {title}", fontsize=16,
                     weight="bold")
     figure.supxlabel("Random: fraction of cells masked. Page block: fraction of rows masked.",
                      y=0.057, fontsize=10)

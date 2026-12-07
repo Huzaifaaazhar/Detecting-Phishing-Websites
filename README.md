@@ -1,27 +1,36 @@
-# Phishing Detection with Incomplete Website Features
+<div align="center">
 
-**Course:** DS5002 Data Science Tools | MS Data Science, FAST-NUCES Karachi
+<img src="docs/FAST-NU.png" alt="National University of Computer and Emerging Sciences logo" width="220">
 
-| Group member | Roll number |
-|---|---|
-| Khalil | 26K-8028 |
-| Huzaifa | 26K-8042 |
+<p><b>Course:</b> DS5002 Data Science Tools&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Instructor:</b> Waqas Arif</p>
 
-**Repository:** https://github.com/Huzaifaaazhar/Detecting-Phishing-Websites
+<h1>Phishing Website Detection Using Incomplete Signals</h1>
 
-**Contents:**
-[1 Business problem](#1-the-business-problem) ·
-[2 Proposed solution](#2-our-proposed-solution) ·
-[3 Data](#3-the-data) ·
-[4 Algorithms](#4-algorithms-what-we-tried-what-we-did-not-and-why) ·
-[5 Design decisions](#5-every-design-decision-and-why-we-made-it) ·
-[6 Results](#6-results) ·
-[7 Why it matters](#7-what-our-choices-achieve) ·
-[8 Who did what](#8-who-did-what) ·
-[9 Impact and next steps](#9-impact-what-we-achieved-and-what-we-will-do-next) ·
-[10 Limitations](#10-limitations) ·
-[11 Run it](#11-run-it-locally) ·
-[12 References](#12-references-and-dataset-sources)
+<p>
+<b>Name:</b> Khalil&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Roll No:</b> 26K-8028<br>
+<b>Name:</b> Huzaifa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Roll No:</b> 26K-8042
+</p>
+
+<p><a href="https://github.com/Huzaifaaazhar/Detecting-Phishing-Websites">https://github.com/Huzaifaaazhar/Detecting-Phishing-Websites</a></p>
+
+</div>
+
+---
+
+## Contents
+
+1. [The business problem](#1-the-business-problem)
+2. [Our proposed solution](#2-our-proposed-solution)
+3. [The data](#3-the-data)
+4. [Algorithms: what we tried, what we did not, and why](#4-algorithms-what-we-tried-what-we-did-not-and-why)
+5. [Every design decision, and why we made it](#5-every-design-decision-and-why-we-made-it)
+6. [Results](#6-results)
+7. [What our choices achieve](#7-what-our-choices-achieve)
+8. [Who did what](#8-who-did-what)
+9. [Impact, what we achieved, and what we will do next](#9-impact-what-we-achieved-and-what-we-will-do-next)
+10. [Limitations](#10-limitations)
+11. [Run it locally](#11-run-it-locally)
+12. [References and dataset sources](#12-references-and-dataset-sources)
 
 ---
 
@@ -32,6 +41,8 @@
 Phishing is fraud by impersonation. An attacker builds a website (or sends a message pointing to one) that looks like a bank, a shop, a delivery service or a company login page, so that the visitor hands over a password, card number or personal data. Banks, email providers, browser makers and company security teams therefore run **phishing detectors**: models that look at a web address and the page behind it and decide *phishing* or *legitimate*.
 
 Those detectors use features such as the length of the URL, whether it uses an IP address, how many subdomains it has, whether it uses HTTPS, and what the page itself contains (login forms, hidden fields, pop-ups, iframes, links to other sites).
+
+These are the **signals** a detector reads. *Incomplete signals* means that some of them are not available when the decision has to be made.
 
 Here is the business problem we studied. **Detectors are built and judged on complete feature sets, but in operation the features are often incomplete.** A URL can be known when the page behind it fails to load, times out, is blocked, or is not fetched at all because a fast first-pass decision is needed. When page features are missing, a detector trained and tested only on complete data may lose a large share of its ability to catch phishing, and nobody will notice until a phishing site gets through.
 
@@ -251,29 +262,32 @@ Each cell shows **standard / masked**, in percent. The clean F1 column uses the 
 
 ## 8. Who did what
 
-We are a team of two and divided the ten project steps between us. Each member's own account of their work is in [submissions/](submissions/): `26K-8028` (Khalil) and `26K-8042` (Huzaifa), each as `.md` and `.pdf`.
+Each member's own account is in [submissions/](submissions/): `26K-8028` (Khalil) and `26K-8042` (Huzaifa), each as `.md` and `.pdf`.
 
 ### Khalil (26K-8028): data, tests and documentation
 
-| Step | What he did | How |
-|---|---|---|
-| 2. Datasets | Added both original datasets and their attribution. | Unmodified UCI files in `data/raw/`; SHA-256 values recorded; CC BY 4.0 citations. |
-| 3. Loader and audit | Turned each raw file into a clean benchmark (`data.py`, `docs/feature_policy.md`). | Custom ARFF reader; labels mapped so phishing = 1; identifier and proxy columns removed; page-feature lists declared; duplicate-aware groups built with a union-find; audit counts. |
-| 7. Tests | Wrote the nine tests (`tests/test_study.py`). | Checks for dataset sizes, exclusions, group split, transitive grouping, masking exactness, clean passthrough and metric denominators. |
-| 10. Documentation | Wrote this README and checked its numbers. | All 60 numbers in the comparison table were compared against `results/summary.csv`. |
-| Presentation | Slides 1 to 4: problem, datasets, methodology. | |
+Khalil built the data foundation for the whole pipeline: which data is used, how it is loaded and cleaned, which columns the models may see, how repeated rows are grouped, how the code is tested and how the work is documented.
 
-### Huzaifa (26K-8042): experiment engine, results and repository
+| Step | What | Why | How |
+|---|---|---|---|
+| 2. Datasets | Added both original datasets and their attribution (`data/raw/`). | Anyone can reproduce the work offline, and the CC BY 4.0 licence requires credit. | Unmodified UCI files; SHA-256 values recorded; citations. |
+| 3. Loader and audit | Turned each raw file into a clean benchmark (`data.py`, `docs/feature_policy.md`). | The two datasets use opposite labels, contain duplicates and include columns that would let a model memorise sites. | Custom ARFF reader; phishing = 1; identifier and proxy columns removed; page-feature lists; union-find groups; audit counts. |
+| 7. Tests | Wrote the nine tests (`tests/test_study.py`). | A silent bug, such as a flipped label or a leaked group, would invalidate every result. | Checks for dataset sizes, exclusions, group split, transitive grouping, masking exactness, clean passthrough and metric denominators. |
+| 10. Documentation | Wrote this README and checked its numbers. | The README is the project report. | All 60 numbers in the comparison table compared against `results/summary.csv`. |
+| Presentation | Slides 1 to 4: problem, datasets, methodology. | | |
 
-| Step | What he did | How |
-|---|---|---|
-| 1. Setup | Repository set-up (`.gitignore`, `.gitattributes`, `requirements.txt`). | Dependencies pinned to ranges; `.gitattributes` protects dataset bytes from line-ending changes. |
-| 4. Split and masking | `split.py`, `masking.py`. | Grouped stratified holdout with an overlap check; exact random and page-block masks; the mixed masked-training set. |
-| 5. Models | `models.py`. | Three pipelines with the fill, encode and scale rules; small tuning grids. |
-| 6. Metrics and runner | `metrics.py`, `run.py`. | Confusion-count metrics; grouped cross-validation; standard and masked models; 228 scored evaluations; `--quick` mode. |
-| 8. Reporting | `report.py`. | Training-only correlation table; two 3 x 4 robustness grids; three README charts. |
-| 9. Results | `results/`. | Full runs written to CSV, JSON and PNG, with confusion counts checked against test-set sizes. |
-| Presentation | Slides 5 to 8: results, trade-offs, limits. | |
+### Huzaifa (26K-8042): experimentation engine
+
+Huzaifa built the experimentation engine for the whole pipeline: how the data is split, how missing features are simulated, which models are trained, how they are scored, and how the results and charts are produced.
+
+| Step | What | Why | How |
+|---|---|---|---|
+| 4. Split and masking | Built the train/test split and the two ways of hiding features (`split.py`, `masking.py`). | A copy of a training row in the test set inflates the score, and features go missing in two different ways, so both are tested. | Grouped stratified holdout with an overlap check; exact random and page-block masks; the mixed masked-training set. |
+| 5. Models | Built the three classifiers (`models.py`). | Three different ways of using features show whether a weakness belongs to one method or to the missing data. | Pipelines with the fill, encode and scale rules; small tuning grids. |
+| 6. Metrics and runner | Scored the models and ran the experiment (`metrics.py`, `run.py`). | Recall and false-positive rate expose the two mistakes that matter, and both versions must differ only in training data. | Confusion-count metrics; grouped cross-validation; standard and masked models; 228 scored evaluations; `--quick` mode. |
+| 8. Reporting | Produced the exploratory table and the charts (`report.py`). | A trade-off can be judged from a chart, not from 228 rows, and exploring training rows only avoids leakage. | Training-only correlation table; two 3 x 4 robustness grids; three README charts. |
+| 9. Results | Produced and checked the full results (`results/`). | Every claim should be traceable to a file that anyone can re-create. | Full runs written to CSV, JSON and PNG, with confusion counts checked against test-set sizes. |
+| Presentation | Slides 5 to 8: results, trade-offs, limits. | | |
 
 ---
 

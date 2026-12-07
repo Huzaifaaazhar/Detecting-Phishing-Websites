@@ -1,5 +1,7 @@
 # Feature and split notes
 
+Project: Phishing Website Detection Using Incomplete Signals
+
 | Benchmark | Positive label in raw data | Exclusions | Holdout groups |
 |---|---|---|---|
 | UCI Phishing Websites | `Result=-1` | `Statistical_report`, a potential reputation or blacklist proxy | Identical retained predictors |

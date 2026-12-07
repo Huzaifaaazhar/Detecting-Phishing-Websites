@@ -1,12 +1,14 @@
 # Khalil (26K-8028): responsibilities
 
+Project: Phishing Website Detection Using Incomplete Signals
+
 Repo: https://github.com/Huzaifaaazhar/Detecting-Phishing-Websites
 
 ## Status
 Datasets, loader, audit, tests and README are written and checked locally (9 tests pass). Commit by step, in the order below.
 
 ## Steps
-Order: 1 Huzaifa, 2 Khalil, 3 Khalil, 4 Huzaifa, 5 Huzaifa, 6 Huzaifa, 7 Khalil, 8 Huzaifa, 9 Huzaifa, 10 Khalil.
+Order: 2 Khalil, 3 Khalil, 4 Huzaifa, 5 Huzaifa, 6 Huzaifa, 7 Khalil, 8 Huzaifa, 9 Huzaifa, 10 Khalil.
 
 | Step | Commit message | Files | Check, and record that you did it |
 |---|---|---|---|

@@ -1,16 +1,17 @@
 # Huzaifa (26K-8042): responsibilities
 
+Project: Phishing Website Detection Using Incomplete Signals
+
 Repo: https://github.com/Huzaifaaazhar/Detecting-Phishing-Websites
 
 ## Status
 Code, results, charts, README and slides are written and checked locally (9 tests pass). Commit by step, in the order below.
 
 ## Steps
-Order: 1 Huzaifa, 2 Khalil, 3 Khalil, 4 Huzaifa, 5 Huzaifa, 6 Huzaifa, 7 Khalil, 8 Huzaifa, 9 Huzaifa, 10 Khalil.
+Order: 2 Khalil, 3 Khalil, 4 Huzaifa, 5 Huzaifa, 6 Huzaifa, 7 Khalil, 8 Huzaifa, 9 Huzaifa, 10 Khalil.
 
 | Step | Commit message | Files | Check, and record that you did it |
 |---|---|---|---|
-| 1 | Set up project layout and dependencies | `.gitignore`, `.gitattributes`, `requirements.txt` | A fresh clone installs with `pip install -r requirements.txt`. |
 | 4 | Add grouped holdouts and controlled masking | `split.py`, `masking.py` | No group overlap. Explain 30% of cells vs 30% of rows. |
 | 5 | Add three classifier pipelines | `models.py` | Preprocessing is fit per fold. The two imputation rules. Why only logistic regression is scaled. |
 | 6 | Add tuning, metrics and the experiment runner | `metrics.py`, `run.py` | Quick run on both datasets. Confusion totals add up. Phishing is the positive class. |

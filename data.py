@@ -1,3 +1,5 @@
+"""Phishing Website Detection Using Incomplete Signals: dataset loading, label mapping, grouping and audit."""
+
 from dataclasses import dataclass
 from pathlib import Path
 

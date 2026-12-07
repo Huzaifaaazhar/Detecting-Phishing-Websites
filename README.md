@@ -357,7 +357,7 @@ The code reads the copies under `data/raw` offline. Raw URLs, domains and titles
 | `results/` | Audit, model settings, scores, summaries, training EDA and charts |
 | `docs/feature_policy.md` | Exclusions and split rules |
 | `submissions/` | Each member's contribution document (`.md` and `.pdf`) |
-| `contributions/` | Work plan per member, presenter guide and slides |
+| `contributions/` | Presenter guide and slides |
 
 ### Result files
 

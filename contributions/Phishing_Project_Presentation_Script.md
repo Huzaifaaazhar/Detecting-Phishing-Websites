@@ -1,103 +1,104 @@
 # Presentation Script: Phishing Website Detection Using Incomplete Signals
 
-**Language:** English + Roman Urdu · **Target time:** 8–9 minutes, excluding Q&A  
+**Speaking style:** Mostly English, with a few conversational Roman Urdu phrases  
+**Target time:** 8–9 minutes, excluding Q&A  
 **Muhammad Khalil Ashraf:** Slides 1–6 · **Huzaifa Azhar:** Slides 7–12 · **Both:** Slide 13
 
-Follow the [13-slide PowerPoint](Phishing_Project_Submission_Presentation.pptx). Text in brackets is a cue, not something to read aloud.
+Follow the [13-slide PowerPoint](Phishing_Project_Submission_Presentation.pptx). Text in brackets is a cue, not something to read aloud. Roman Urdu is intentionally used only for occasional connecting phrases; keep the technical explanations in English.
 
 ## Muhammad Khalil Ashraf — Slides 1–6
 
 ### Slide 1 — Project Title
 
-Assalam-o-Alaikum, Sir. Main Muhammad Khalil Ashraf hoon, aur mere saath Huzaifa Azhar hain. Hamara project hai **Phishing Website Detection Using Incomplete Signals**.
+Assalam-o-Alaikum, Sir. My name is **Muhammad Khalil Ashraf**, and with me is my group member **Huzaifa Azhar**. Our project is **Phishing Website Detection Using Incomplete Signals**.
 
-Humne ek simple question se start kiya: agar kisi website ka URL available ho, lekin page load na ho, to kya phishing detector phir bhi sahi decision le sakta hai? Aaj hum dikhayenge ke jab information missing ho, model ki performance kitni change hoti hai, aur training mein kya change usay behtar bana sakta hai.
+We begin with a simple question: **agar kisi website ka URL available ho, lekin page load na ho, to kya phishing detector phir bhi sahi work karega?** Today, we’ll show how missing information changes a model’s performance, and whether training it on incomplete examples can help.
 
 ### Slide 2 — Problem Statement
 
-Phishing websites aksar kisi trusted service ki nakal karti hain, taake users apni login details share kar dein. A detector URL ke clues, jaise address ki length, aur page ke clues, jaise login forms, dono use kar sakta hai. Lekin agar page time out ho jaye, to page ke clues available nahi honge.
+Phishing websites imitate trusted services to trick people into sharing their login details. A detector can use clues from the URL, such as its length, and clues from the page itself, such as login forms. But if the page times out, those page-level clues are unavailable.
 
-[Point to the two recall numbers.] Is example mein standard decision tree ne complete data par almost 100 percent phishing examples detect kiye. Jab humne 30 percent feature values randomly hide ki, to recall around 75 percent reh gaya. Yani complete data par acha score zaroori nahi ke missing data par bhi acha ho.
+[Point to the two recall numbers.] Here’s one example. On complete data, the standard decision tree detected almost all phishing examples. When we randomly hid 30 percent of its feature values, recall dropped to about 75 percent. **Yani complete data par strong result ka matlab yeh nahi ke missing data par bhi performance strong hogi.**
 
 ### Slide 3 — Project Objectives
 
-Hamare teen objectives thay. Pehla, measure karna ke missing information se performance kitni girti hai. Doosra, dekhna ke model ko incomplete examples par train karne se detection improve hoti hai ya nahi. Teesra, check karna ke improvement ke saath legitimate sites bhi zyada flag to nahi ho rahi.
+We had three main objectives: measure the effect of missing information, see if training on incomplete examples improves detection, and check whether that improvement also causes more legitimate websites to be flagged.
 
-Humne do public UCI datasets use kiye: **Phishing Websites** aur **PhiUSIIL**. Inke features alag hain, is liye humne inko merge nahi kiya; experiments separately run kiye. Dono datasets mein source values missing nahi thi, is liye missingness humne khud simulate ki.
+We used two public UCI datasets: **Phishing Websites** and **PhiUSIIL**. They have different features, so we evaluated them separately. Neither dataset originally had missing values; missingness was simulated as part of our experiments.
 
 ### Slide 4 — Proposed Methodology
 
-Sab se pehle humne dono datasets ke labels consistent banaye: phishing equals one. Phir duplicate feature patterns ko ek hi group mein rakha, taake ek copy training aur doosri testing mein na chali jaye.
+First, we standardized both datasets so that phishing always means label one. We also grouped duplicate feature patterns to stop matching examples from appearing in both the training and test sets.
 
-[Point to the 50/25/25 bar.] Standard model ne complete examples dekhe. Masked model ke liye half training rows complete rakhi, ek quarter mein kuch cells randomly hide kiye, aur doosre quarter mein saare page features hide kiye.
+[Point to the 50/25/25 bar.] The standard model was trained on complete examples. For masked training, we kept half the training rows complete. In one quarter, we hid some individual feature values; in another quarter, we hid all page features.
 
-Testing mein bhi do scenarios thay: **random cells** hide karna, aur selected **rows ke poore page features** hide karna. Dono ko 10, 20, aur 30 percent par test kiya, har level par teen different mask draws ke saath. Dono model versions ko bilkul same test masks mile.
+For testing, we tried two scenarios: randomly hiding individual cells, and hiding all page features for selected rows. We tested both at 10, 20, and 30 percent, with three different mask draws at each level. **Aur fair comparison ke liye dono model versions ko exactly same test masks mile.**
 
 ### Slide 5 — System Architecture / Workflow
 
-[Trace the diagram from the top row to the two branches.] Yeh offline pipeline hai. Raw CSV aur ARFF files load hoti hain, data audit hota hai, aur phir grouped train-test split banta hai.
+[Trace the diagram from the top row to the two branches.] This is an offline pipeline. First, the CSV and ARFF datasets are loaded and audited. Next, we create a grouped train-test split.
 
-Training side par hum standard model ke settings select karte hain. Wohi settings masked version ke liye reuse hoti hain, lekin uski training mixed data par hoti hai. Test side par hum clean aur masked copies banate hain. Important point yeh hai ke model selection ke liye test data use nahi hota. End par dono models ki predictions se hum metrics aur charts generate karte hain.
+We select the standard model’s settings using training data only, then reuse those same settings for the masked model. The test data is kept separate until evaluation. Finally, we compare both models’ predictions and produce the metrics and charts. **Yani test set ko training ya model selection mein use nahi kiya.**
 
 ### Slide 6 — Tools & Technologies
 
-Humne Python use ki, pandas data loading aur summaries ke liye, aur NumPy masking aur calculations ke liye. Scikit-learn ne model pipelines aur grouped cross-validation handle ki. Matplotlib se result charts banaye, aur GitHub par code aur results version-control kiye.
+We used Python with pandas for loading and summarizing data, NumPy for masking and calculations, and scikit-learn for model pipelines and grouped cross-validation. Matplotlib produced the charts, and GitHub stores the project code and results.
 
-Humare **nine automated tests** pass hue. In mein checks thay ke train aur test ke groups overlap na karein, aur masks expected values hi hide karein.
+All **nine automated tests passed**. They check things like train-test group separation and whether feature masks hide the expected values.
 
-**Handoff:** Ab Huzaifa explain karenge ke models implement kaise huay aur in tests ke results kya nikle.
+**Handoff:** Now Huzaifa will explain how we implemented the models and what results we found.
 
 ## Huzaifa Azhar — Slides 7–12
 
 ### Slide 7 — Implementation
 
-Thank you, Khalil. Humne teen classifiers compare kiye: **logistic regression** as a linear baseline, **decision tree** as a rule-based model, aur **random forest**, jo 32 trees ka ensemble hai.
+Thank you, Khalil. We compared three classifiers: **logistic regression**, our linear baseline; a **decision tree**, which uses rules; and a **random forest**, which combines 32 trees.
 
-Jab values missing hoti hain, model pipeline numeric values ko median se aur categorical values ko most frequent category se fill karti hai. Categorical values one-hot encode hoti hain, aur numeric scaling sirf logistic regression ke liye hai. Yeh preprocessing training ke andar fit hoti hai, taake test data ki information model tak pehle se na pohanchay.
+The model pipeline fills missing numeric values with the median and categorical values with the most frequent category. It one-hot encodes categories and scales numeric features only for logistic regression. The preprocessing is fitted within the training pipeline, so test data does not influence it.
 
 ### Slide 8 — Results & Findings
 
-[Point to the decision-tree bars on the right.] Coral standard training hai, aur green masked training. Sab se clear improvement PhiUSIIL ke decision tree mein tha. Jab 30 percent individual feature values hide ki gayin, recall **75.46 percent se 98.02 percent** ho gaya. Recall ka matlab hai: actual phishing examples mein se kitne model ne catch kiye.
+[Point to the decision-tree bars on the right.] Coral shows standard training and green shows masked training. Our clearest improvement was on the PhiUSIIL decision tree. With 30 percent of individual feature values hidden, recall increased from **75.46 percent to 98.02 percent**. Recall tells us what share of all phishing examples the model detects.
 
-Yeh **22.56 percentage points** ka gain hai. Aur agar hum dono datasets, teen models, aur saare missing-data scenarios aur rates dekhein, recall **36 mein se 34** comparisons mein improve hua. F1, jo precision aur recall ko combine karta hai, **36 mein se 30** comparisons mein improve hua.
+That’s a gain of **22.56 percentage points**. Across both datasets, all three models, both missing-data scenarios, and all three missingness levels, recall improved in **34 out of 36 comparisons**. F1, which combines precision and recall, improved in **30 out of 36**. **Lekin, as we’ll see on the next slide, higher recall can also come with a cost.**
 
 ### Slide 9 — Performance Evaluation
 
-[Point to the middle chart, then move to the right.] Ab doosra scenario dekhein. Jab 30 percent test rows ke saare page features hide kiye, PhiUSIIL random forest ka recall **91.31 se 99.51 percent** ho gaya.
+[Point to the middle chart, then move to the right.] First, for the PhiUSIIL random forest, hiding all page features on 30 percent of test rows increased recall from **91.31 to 99.51 percent**.
 
-Lekin improvement ka cost bhi tha. Phishing Websites dataset par, jab 30 percent random cells hidden thay, standard random forest ka false-positive rate **2.71 percent** tha, aur masked version ka **4.82 percent**. Yani har 1,000 legitimate examples par, takreeban **27 ki jagah 48** ghalat flags. Is model ka clean-data F1 bhi thora gira. Isi liye sirf accuracy dekh kar hum decide nahi kar sakte ke kaunsa model better hai.
+But there was a trade-off. On the Phishing Websites dataset, with 30 percent of feature values randomly hidden, the standard random forest’s false-positive rate was **2.71 percent**. With masked training, it was **4.82 percent**. That is roughly **27 versus 48 false flags per 1,000 legitimate examples**. The model’s F1 score on complete data also dropped slightly. **Is liye sirf accuracy dekh kar nahi, false alarms aur missed phishing dono dekh kar decision lena chahiye.**
 
 ### Slide 10 — Challenges & Limitations
 
-Ek main challenge yeh tha ke datasets mein duplicate feature patterns thay, aur kuch patterns ke labels bhi conflicting thay. Grouped split se humne related rows ko train aur test mein separate hone se roka.
+One challenge was that the datasets contained duplicate feature patterns, and some patterns had conflicting labels. We grouped related examples together to reduce the chance of duplicates leaking across the training and test split.
 
-Lekin study ki limitations hain. Har dataset ka ek held-out split tha, aur missingness simulated thi. Real website failures different ho sakte hain. Humne live websites par system deploy ya validate nahi kiya. Is liye results controlled benchmarks ke liye evidence hain, production performance ki guarantee nahi.
+There are also limitations. We used one held-out split for each dataset, and simulated missing data rather than measuring real website failures. We didn’t deploy or test a live website detector. **Is liye these results are evidence from controlled benchmarks, not a guarantee of production performance.**
 
 ### Slide 11 — Conclusion
 
-Hamara main takeaway yeh hai: **agar deployment mein features miss ho sakte hain, to evaluation mein bhi missing data test karna chahiye.**
+Our main takeaway is: **if features might be missing in real use, then evaluation should test missing features too.**
 
-Masked training se 36 mein se 34 comparisons mein recall improve hua, lekin sirf **3 comparisons** mein recall behtar hua aur false-positive rate nahi barha. Yani masked training useful hai, lekin har situation mein best choice nahi. Decision depend karta hai ke aap ke liye phishing miss karna zyada costly hai ya legitimate site ko flag karna.
+Masked training improved recall in 34 out of 36 comparisons. However, only **three comparisons** improved recall without increasing the false-positive rate. So masked training is useful in many cases, but it is not automatically the best choice every time. **The right choice depends on which mistake is more costly: missing phishing or flagging a legitimate site.**
 
 ### Slide 12 — Future Work
 
-Next step yeh hoga ke decision threshold tune karein aur dekhein ke kya recall ka gain rakhte hue false alarms kam kiye ja sakte hain. Hum multiple splits aur time-based testing bhi try karna chahenge, taake pata chale ke results different samples aur newer data par kitne stable rehte hain.
+As future work, we’d tune the decision threshold and look for ways to keep the recall improvement while reducing false alarms. We’d also repeat the experiments with multiple splits and time-based testing to see how stable the results are.
 
-Finally, real page-fetch failures se missingness patterns lena aur gradient boosting se comparison karna useful hoga. Yeh proposed work hai; current results mein yeh experiments include nahi hain.
+Other useful next steps include testing real page-fetch failures and comparing gradient-boosting models. **Yeh proposed next steps hain; we haven’t run these experiments yet.**
 
 ## Both — Slide 13: Thank You
 
-**Huzaifa:** To summarize, training on incomplete examples helped catch more phishing in our tests, but the extra false alarms also matter.
+**Huzaifa:** To summarize, training on incomplete examples helped catch more phishing in our experiments, but it can also increase false alarms.
 
-**Khalil:** Thank you, Sir, for your time. Agar aap ka koi sawal ho, we'd be happy to answer.
+**Khalil:** Thank you, Sir, for your time. **Agar aap ka koi sawal hai, we’d be happy to answer.**
 
 ## Quick Q&A Practice
 
 | Likely question | Suggested answer |
 | --- | --- |
-| **Sirf accuracy kyun nahi report ki?** | **Huzaifa:** Accuracy overall score deti hai. Recall batata hai kitni phishing catch hui, aur false-positive rate batata hai kitni legitimate sites ghalat flag hui. Dono mistakes ka cost alag hai. |
-| **Random aur page-block masking mein farq kya hai?** | **Khalil:** Random masking mein scattered feature cells hide karte hain. Page block mein selected rows ke saare page-related features hide karte hain. Is liye 30 percent cells aur 30 percent rows ek hi cheez nahi hain. |
-| **Grouped split kyun use kiya?** | **Khalil:** Agar identical feature rows train aur test dono mein aa jayen, score artificially high ho sakta hai. Grouping se identical patterns, aur PhiUSIIL mein exact domains, ek hi side par rehte hain. |
-| **Kya masked training hamesha better thi?** | **Huzaifa:** Nahi. Recall 34 out of 36 comparisons mein improve hua, lekin sirf 3 mein recall improve hua without increasing the false-positive rate. |
-| **Kya yeh live phishing detector hai?** | **Either:** Nahi, yeh offline benchmark study hai. Live deployment se pehle real fetch failures aur recent data par validation chahiye. |
-| **Aap dono ki contribution kya thi?** | **Khalil:** Maine dataset loading, audit, feature policy, tests aur documentation par kaam kiya. **Huzaifa:** Maine splitting, masking, models, experiment runner, metrics aur reporting par kaam kiya. |
+| **Why not report accuracy alone?** | **Huzaifa:** Accuracy gives an overall score. Recall tells us how much phishing we detected, while the false-positive rate tells us how often legitimate sites were flagged. Both types of mistakes matter. |
+| **What’s the difference between random and page-block masking?** | **Khalil:** Random masking hides scattered individual feature values. Page-block masking hides all page-related features for selected rows. So, 30 percent of cells and 30 percent of rows don’t mean the same thing. |
+| **Why use a grouped split?** | **Khalil:** If duplicate feature patterns appear in both training and test data, the score can be artificially high. Grouping keeps matching patterns, and exact PhiUSIIL domains, on the same side. |
+| **Was masked training always better?** | **Huzaifa:** No. Recall improved in 34 out of 36 comparisons, but it improved without increasing the false-positive rate in only three. |
+| **Is this a live phishing detector?** | **Either:** No, it’s an offline benchmark study. Before considering live deployment, we’d need to validate with real fetch failures and recent data. |
+| **What did each group member contribute?** | **Khalil:** I worked on the datasets, data audit, feature policy, tests, and documentation. **Huzaifa:** I worked on the split, masking, models, experiment runner, metrics, and reporting. |

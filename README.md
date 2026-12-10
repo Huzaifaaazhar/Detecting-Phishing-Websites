@@ -359,6 +359,23 @@ The code reads the copies under `data/raw` offline. Raw URLs, domains and titles
 | `submissions/` | Each member's contribution document (`.md` and `.pdf`) |
 | `contributions/` | Presenter guide and slides |
 
+### Submission-day presentation
+
+- [Editable PowerPoint presentation](contributions/Phishing_Project_Submission_Presentation.pptx)
+- [PDF backup](contributions/Phishing_Project_Submission_Presentation.pdf)
+- [English-first presentation script with Roman Urdu phrases](contributions/Phishing_Project_Presentation_Script.md)
+
+The 13-slide presentation covers the problem, objectives, methodology, workflow,
+tools, implementation, results, evaluation, limitations, conclusion and future work,
+with a title and thank-you slide. It includes both group members, cybersecurity-themed
+diagrams, and charts based on the saved full-run results. Speaker notes provide
+explanations, source references and a suggested presenter split.
+
+Open the PowerPoint in Slide Show mode for the 0.65-second fade transitions.
+Slides advance on click, not automatically. The PDF is a static backup; it does not
+include transitions or speaker notes. The earlier presentation and presenter guide
+are retained unchanged.
+
 ### Result files
 
 - [Dataset audit](results/audit.json), [training-only EDA](results/training_eda.csv) and [feature exclusions](docs/feature_policy.md).
